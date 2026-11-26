@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Solicitud digital de Pedidos GH - Pozuelo"
+  >
+
+  <title>Solicitudes de Pedidos GH | Pozuelo</title>
+
+
+  <!-- =====================================================
+       MÓDULO 01 - FUENTES
+       ===================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- =====================================================
+       MÓDULO 02 - ESTILOS
+       ===================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="css/styles.css"
+  >
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       MÓDULO 03 - PANTALLA DE CARGA
+       ===================================================== -->
+
+  <div
+    id="loadingOverlay"
+    class="loading-overlay"
+    aria-hidden="true"
+  >
+
+    <div class="spinner"></div>
+
+    <h2 id="loadingTitle">
+      Procesando...
+    </h2>
+
+    <p id="loadingMessage">
+      Espere un momento.
+    </p>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MÓDULO 04 - LOGIN CORPORATIVO
+       Visible antes de ingresar
+       ===================================================== -->
+
+  <main
+    id="loginView"
+    class="login-page"
+  >
+
+    <section class="login-card">
+
+
+      <!-- LOGO -->
+
+      <div class="login-logo-container">
+
+        <img
+          src="assets/logo.png"
+          alt="Pozuelo"
+          class="login-logo"
+        >
+
+      </div>
+
+
+      <!-- TÍTULO -->
+
+      <div class="login-header">
+
+        <span class="login-eyebrow">
+          GESTIÓN HUMANA
+        </span>
+
+        <h1>
+          Solicitudes de Pedidos GH
+        </h1>
+
+        <p>
+          Acceso a la herramienta
+        </p>
+
+      </div>
+
+
+      <!-- DECORACIÓN -->
+
+      <div class="login-divider"></div>
+
+
+      <!-- FORMULARIO LOGIN -->
+
+      <form
+        id="loginForm"
+        novalidate
+      >
+
+
+        <div class="form-group">
+
+          <label
+            for="loginCodigo"
+            class="required"
+          >
+            Código de colaborador
+          </label>
+
+          <input
+            type="text"
+            id="loginCodigo"
+            name="loginCodigo"
+            placeholder="Ingrese su código de empleado"
+            autocomplete="off"
+            inputmode="numeric"
+            maxlength="20"
+            required
+          >
+
+          <small class="field-help">
+            Utilice su código registrado en la compañía.
+          </small>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label
+            for="loginCorreo"
+            class="required"
+          >
+            Correo corporativo
+          </label>
+
+          <input
+            type="email"
+            id="loginCorreo"
+            name="loginCorreo"
+            placeholder="nombre@pozuelo.cr"
+            autocomplete="email"
+            maxlength="150"
+            required
+          >
+
+        </div>
+
+
+        <!-- MENSAJE LOGIN -->
+
+        <div
+          id="loginMessage"
+          class="login-message"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></div>
+
+
+        <button
+          type="submit"
+          id="btnLogin"
+          class="btn btn-primary login-button"
+        >
+          Ingresar
+        </button>
+
+
+      </form>
+
+
+      <!-- SEGURIDAD -->
+
+      <div class="login-security">
+
+        <span class="security-icon">
+          🔒
+        </span>
+
+        <p>
+          Acceso exclusivo para colaboradores autorizados.
+        </p>
+
+      </div>
+
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       MÓDULO 05 - APLICACIÓN
+       Oculta hasta autenticar
+       ===================================================== -->
+
+  <main
+    id="appView"
+    class="page-wrapper"
+    hidden
+  >
+
+    <section class="form-container">
+
+
+      <!-- =================================================
+           ENCABEZADO
+           ================================================= -->
+
+      <header class="header-banner">
+
+        <img
+          src="assets/logo.png"
+          alt="Pozuelo"
+          class="header-logo"
+        >
+
+
+        <div class="header-text-container">
+
+          <span class="header-eyebrow">
+            GESTIÓN HUMANA
+          </span>
+
+          <h1>
+            Solicitudes de Pedidos GH
+          </h1>
+
+          <p>
+            Gestión de solicitudes de servicios y materiales
+          </p>
+
+        </div>
+
+
+        <!-- USUARIO AUTENTICADO -->
+
+        <div class="session-container">
+
+          <div class="session-user">
+
+            <small>
+              Sesión activa
+            </small>
+
+            <strong id="sessionUserName">
+              Usuario
+            </strong>
+
+          </div>
+
+
+          <button
+            type="button"
+            id="btnLogout"
+            class="btn-logout"
+            title="Cerrar sesión"
+          >
+            Salir
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- =================================================
+           INFORMACIÓN GENERAL
+           ================================================= -->
+
+      <section class="intro">
+
+        <p>
+          Complete este formulario para gestionar pedidos que
+          no están contemplados en contratos marco.
+        </p>
+
+        <p>
+          Los campos marcados con
+          <span class="required-symbol">*</span>
+          son obligatorios.
+        </p>
+
+      </section>
+
+
+
+      <!-- =================================================
+           PROGRESO
+           ================================================= -->
+
+      <div class="progress-section">
+
+        <div class="progress-info">
+
+          <span id="stepIndicator">
+            Paso 1 de 4
+          </span>
+
+          <span id="progressPercent">
+            25%
+          </span>
+
+        </div>
+
+
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="25"
+        >
+
+          <div
+            class="progress-fill"
+            id="progressFill"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           MÓDULO 06 - FORMULARIO PEDIDOS GH
+           ================================================= -->
+
+      <form
+        id="pedidoForm"
+        enctype="multipart/form-data"
+        novalidate
+      >
+
+
+        <!-- ===============================================
+             PASO 1 - SOLICITANTE
+             =============================================== -->
+
+        <section
+          class="form-step active"
+          id="step1"
+          data-step="1"
+        >
+
+          <div class="step-heading">
+
+            <div class="step-number">
+              1
+            </div>
+
+            <div>
+
+              <h2>
+                Datos del solicitante
+              </h2>
+
+              <p>
+                Información obtenida de la sesión autenticada.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- CORREO -->
+
+          <div class="form-group">
+
+            <label for="correo">
+              Correo electrónico
+            </label>
+
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              readonly
+            >
+
+            <small class="field-help">
+              Correo validado mediante el acceso corporativo.
+            </small>
+
+          </div>
+
+
+          <!-- ÁREA -->
+
+          <div class="form-group">
+
+            <label
+              for="area"
+              class="required"
+            >
+              Área
+            </label>
+
+            <select
+              id="area"
+              name="area"
+              required
+            >
+
+              <option value="">
+                -- Seleccione un área --
+              </option>
+
+              <option value="Comunicaciones">
+                Comunicaciones
+              </option>
+
+              <option value="Servicios al Colaborador">
+                Servicios al Colaborador
+              </option>
+
+              <option value="Seguridad y Salud en el Trabajo">
+                Seguridad y Salud en el Trabajo
+              </option>
+
+              <option value="Gestión de terceros">
+                Gestión de terceros
+              </option>
+
+              <option value="Bienestar">
+                Bienestar
+              </option>
+
+              <option value="GH Comercial">
+                GH Comercial
+              </option>
+
+              <option value="GH Operaciones">
+                GH Operaciones
+              </option>
+
+              <option value="GH Soporte">
+                GH Soporte
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- SOLICITANTE -->
+
+          <div class="form-group">
+
+            <label for="solicitante">
+              Solicitante
+            </label>
+
+            <input
+              type="text"
+              id="solicitante"
+              name="solicitante"
+              readonly
+            >
+
+            <small class="field-help">
+              Nombre obtenido de la maestra corporativa.
+            </small>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===============================================
+             PASO 2 - INFORMACIÓN DEL PEDIDO
+             =============================================== -->
+
+        <section
+          class="form-step"
+          id="step2"
+          data-step="2"
+        >
+
+          <div class="step-heading">
+
+            <div class="step-number">
+              2
+            </div>
+
+
+            <div>
+
+              <h2>
+                Información del pedido
+              </h2>
+
+              <p>
+                Indique el tipo de pedido y los datos
+                correspondientes al proveedor.
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- TIPO PEDIDO -->
+
+          <fieldset class="form-group">
+
+            <legend class="required">
+
+              Indique si su pedido es de servicio o material
+
+            </legend>
+
+
+            <div class="radio-grid">
+
+
+              <label class="radio-card">
+
+                <input
+                  type="radio"
+                  name="tipoPedido"
+                  value="Servicio"
+                  required
+                >
+
+                <span class="radio-content">
+
+                  <strong>
+                    Servicio
+                  </strong>
+
+                  <small>
+                    Contratación o prestación de un servicio.
+                  </small>
+
+                </span>
+
+              </label>
+
+
+
+              <label class="radio-card">
+
+                <input
+                  type="radio"
+                  name="tipoPedido"
+                  value="Material"
+                  required
+                >
+
+                <span class="radio-content">
+
+                  <strong>
+                    Material
+                  </strong>
+
+                  <small>
+                    Compra o adquisición de un material.
+                  </small>
+
+                </span>
+
+              </label>
+
+
+            </div>
+
+          </fieldset>
+
+
+
+          <!-- NÚMERO MATERIAL -->
+
+          <div
+            class="form-group conditional-field"
+            id="numeroMaterialGroup"
+            hidden
+          >
+
+            <label
+              for="numeroMaterial"
+              class="required"
+            >
+              Número de material
+            </label>
+
+            <input
+              type="text"
+              id="numeroMaterial"
+              name="numeroMaterial"
+              placeholder="Ingrese el número de material"
+              maxlength="50"
+            >
+
+          </div>
+
+
+
+          <!-- ACREEDOR -->
+
+          <div class="form-group">
+
+            <label
+              for="cedulaAcreedor"
+              class="required"
+            >
+              Cédula jurídica y/o número de acreedor
+            </label>
+
+            <input
+              type="text"
+              id="cedulaAcreedor"
+              name="cedulaAcreedor"
+              placeholder="Ingrese la cédula jurídica o número de acreedor"
+              maxlength="80"
+              required
+            >
+
+          </div>
+
+
+
+          <!-- PROVEEDOR -->
+
+          <div class="form-group">
+
+            <label
+              for="proveedor"
+              class="required"
+            >
+              Proveedor
+            </label>
+
+            <input
+              type="text"
+              id="proveedor"
+              name="proveedor"
+              placeholder="Nombre del proveedor"
+              maxlength="150"
+              required
+            >
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===============================================
+             PASO 3 - DETALLE
+             =============================================== -->
+
+        <section
+          class="form-step"
+          id="step3"
+          data-step="3"
+        >
+
+          <div class="step-heading">
+
+            <div class="step-number">
+              3
+            </div>
+
+
+            <div>
+
+              <h2>
+                Detalle del pedido
+              </h2>
+
+              <p>
+                Complete la descripción, CECOS y adjunte
+                la cotización correspondiente.
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- DETALLE -->
+
+          <div class="form-group">
+
+            <label
+              for="detalle"
+              class="required"
+            >
+              Detalle
+            </label>
+
+            <textarea
+              id="detalle"
+              name="detalle"
+              rows="4"
+              maxlength="1000"
+              placeholder="Describa el servicio o material solicitado"
+              required
+            ></textarea>
+
+
+            <div class="field-footer">
+
+              <small class="field-help">
+                Describa claramente lo solicitado.
+              </small>
+
+              <small id="detalleCounter">
+                0 / 1000
+              </small>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- CECOS -->
+
+          <div class="form-group">
+
+            <label
+              for="cecos"
+              class="required"
+            >
+              CECOS
+            </label>
+
+            <input
+              type="text"
+              id="cecos"
+              name="cecos"
+              placeholder="Indique el CECOS"
+              maxlength="50"
+              required
+            >
+
+          </div>
+
+
+
+          <!-- COTIZACIÓN -->
+
+          <div class="form-group">
+
+            <label
+              for="cotizacion"
+              class="required"
+            >
+              Cotización
+            </label>
+
+
+            <div class="upload-box">
+
+              <input
+                type="file"
+                id="cotizacion"
+                name="cotizacion"
+                accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.doc,.docx"
+                required
+              >
+
+
+              <div class="upload-info">
+
+                <strong>
+                  Adjunte la cotización
+                </strong>
+
+                <span>
+                  Incluya subtotal, IVA y monto total.
+                </span>
+
+                <small>
+                  PDF, imágenes, Word o Excel.
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div
+              id="selectedFile"
+              class="selected-file"
+              hidden
+            ></div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- ===============================================
+             PASO 4 - CONFIRMACIÓN
+             =============================================== -->
+
+        <section
+          class="form-step"
+          id="step4"
+          data-step="4"
+        >
+
+          <div class="step-heading">
+
+            <div class="step-number">
+              4
+            </div>
+
+
+            <div>
+
+              <h2>
+                Confirmar solicitud
+              </h2>
+
+              <p>
+                Revise la información antes de enviar.
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="summary-card">
+
+
+            <div class="summary-row">
+              <span>Correo</span>
+              <strong id="summaryCorreo">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>Área</span>
+              <strong id="summaryArea">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>Solicitante</span>
+              <strong id="summarySolicitante">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>Tipo de pedido</span>
+              <strong id="summaryTipo">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>Proveedor</span>
+              <strong id="summaryProveedor">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>CECOS</span>
+              <strong id="summaryCecos">-</strong>
+            </div>
+
+
+            <div class="summary-row">
+              <span>Cotización</span>
+              <strong id="summaryCotizacion">-</strong>
+            </div>
+
+
+          </div>
+
+
+
+          <div class="confirmation-note">
+
+            <strong>
+              Antes de enviar
+            </strong>
+
+            <p>
+              La identidad del solicitante será validada
+              nuevamente antes de registrar la solicitud.
+            </p>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             MENSAJES DEL FORMULARIO
+             ================================================= -->
+
+        <div
+          id="formMessage"
+          class="form-message"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></div>
+
+
+
+        <!-- =================================================
+             BOTONES
+             ================================================= -->
+
+        <footer class="form-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="btnPrev"
+            hidden
+          >
+            Atrás
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="btnNext"
+          >
+            Siguiente
+          </button>
+
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            id="btnSubmit"
+            hidden
+          >
+            Enviar solicitud
+          </button>
+
+        </footer>
+
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       MÓDULO 07 - JAVASCRIPT
+
+       ORDEN IMPORTANTE
+       ===================================================== -->
+
+  <script src="js/config.js"></script>
+
+  <script src="js/validation.js"></script>
+
+  <script src="js/api.js"></script>
+
+  <script src="js/ui.js"></script>
+
+  <script src="js/app.js"></script>
+
+
+</body>
+
+</html>
